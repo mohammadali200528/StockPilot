@@ -1,0 +1,9 @@
+export type Role = 'admin'|'manager'|'staff'
+export type Profile = { id:string; full_name:string; role:Role; created_at:string }
+export type Category = { id:string; name:string; description:string|null; created_at:string }
+export type Product = { id:string; name:string; sku:string; category_id:string|null; description:string|null; unit_price:number; reorder_level:number; is_active:boolean; expiry_date:string|null; created_at:string; categories?:{name:string} }
+export type Supplier = { id:string; name:string; contact_person:string|null; email:string|null; phone:string|null; address:string|null; city:string|null; created_at:string }
+export type Warehouse = { id:string; name:string; location:string; manager_name:string|null; contact_number:string|null; status:'active'|'inactive'; created_at:string }
+export type Stock = { warehouse_id:string; product_id:string; quantity:number; products:Product; warehouses:Warehouse }
+export type Purchase = { id:string; supplier_id:string; warehouse_id:string; purchase_date:string; total_amount:number; status:'draft'|'confirmed'|'cancelled'; created_at:string; suppliers?:{name:string}; warehouses?:{name:string} }
+export type Sale = { id:string; customer_name:string; customer_contact:string|null; warehouse_id:string; sale_date:string; subtotal:number; discount:number; total_amount:number; payment_status:'unpaid'|'partial'|'paid'; status:'draft'|'confirmed'|'cancelled'; created_at:string; warehouses?:{name:string} }
